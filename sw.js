@@ -1,6 +1,6 @@
 /* CaniveteBR — service worker: guarda só a casca do app (mesma origem).
    Respostas de APIs externas nunca entram no cache. */
-const CACHE = "canivetebr-v0.3.3";
+const CACHE = "canivetebr-v0.3.4";
 const CASCA = [
   "./",
   "./index.html",

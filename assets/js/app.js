@@ -185,6 +185,16 @@
     desenharGrade();
   });
 
+  // No celular o placeholder longo cortava no meio; usa a versão curta.
+  const telaEstreita = window.matchMedia("(max-width: 640px)");
+  function ajustarPlaceholder() {
+    busca.placeholder = telaEstreita.matches
+      ? "Buscar ferramenta…"
+      : "Buscar ferramenta… (ex.: pix, cep, senha)";
+  }
+  ajustarPlaceholder();
+  telaEstreita.addEventListener("change", ajustarPlaceholder);
+
 
 
   /* ---------- Galeria de temas ---------- */
@@ -317,8 +327,13 @@
     const agora = new Date();
     document.getElementById("vivo-hora").textContent =
       agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    // No celular a data completa quebrava em 4 linhas; usa a forma curta.
+    const opcoesData = telaEstreita.matches
+      ? { weekday: "short", day: "numeric", month: "short", year: "numeric" }
+      : { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+    const dataTexto = agora.toLocaleDateString("pt-BR", opcoesData);
     document.getElementById("vivo-data").textContent =
-      agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      dataTexto.charAt(0).toUpperCase() + dataTexto.slice(1);
   }
   atualizarRelogio();
   setInterval(atualizarRelogio, 15000);

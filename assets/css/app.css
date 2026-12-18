@@ -185,7 +185,7 @@ input[type="range"] { width: 100%; accent-color: var(--verde-vivo); }
 }
 .vivo-relogio { display: flex; flex-direction: column; }
 .vivo-hora { font-size: clamp(2rem, 4.5vw, 2.9rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.vivo-data { color: var(--texto-suave); font-size: .92rem; text-transform: capitalize; }
+.vivo-data { color: var(--texto-suave); font-size: .92rem; }
 .vivo-divisor { width: 1px; align-self: stretch; background: var(--borda); }
 .vivo-clima {
   appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
@@ -323,7 +323,7 @@ html, body { overflow-x: clip; }
   .botao-temas { flex: none; }
   .cartao-vivo { width: 100%; }
   .vivo-relogio { flex: none; }
-  .vivo-data { max-width: 11ch; line-height: 1.25; }
+  .vivo-data { max-width: 15ch; line-height: 1.3; }
   .vivo-clima { min-width: 0; flex: 1 1 auto; }
   .vivo-clima-texto { min-width: 0; }
   .vivo-clima-texto span { overflow-wrap: anywhere; line-height: 1.3; }
@@ -340,3 +340,6 @@ html, body { overflow-x: clip; }
   .favorito { padding: 2px; font-size: .95rem; }
   .subtitulo { font-size: .88rem; }
 }
+
+/* v0.3.4: data curta e placeholder curto no celular (ajuste no app.js);
+   aqui só o respiro da data para não quebrar palavra por palavra. */
