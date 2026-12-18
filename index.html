@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CaniveteBR — Tem tudo aqui!</title>
+  <meta name="description" content="CaniveteBR — Tem tudo aqui! Ferramentas gratuitas em português, sem cadastro e sem rastreamento: CEP, Pix, QR Code, rádios do RJ e rock, receitas e mais.">
+  <meta name="theme-color" content="#0b3d2e">
+  <meta property="og:title" content="CaniveteBR — Tem tudo aqui!">
+  <meta property="og:description" content="26 ferramentas gratuitas em português, sem cadastro e sem rastreamento: CEP, Pix, QR Code, rádios do RJ e rock, receitas, rastreio e mais.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://probertoborges.github.io/canivetebr/">
+  <meta property="og:image" content="https://probertoborges.github.io/canivetebr/assets/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/themes.js"></script>
+  <script>window.CaniveteThemes.aplicarTema(window.CaniveteThemes.temaSalvo());</script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="lateral">
+      <div class="marca">
+        <svg class="marca-icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="currentColor" opacity=".16"/><path d="M14 34c8-1 16-9 18-20l2-2c1 12-6 21-18 22h-2z" fill="currentColor"/><circle cx="15" cy="33" r="3" fill="var(--amarelo)"/></svg>
+        <div>
+          <strong>CaniveteBR</strong>
+          <span>Tem tudo aqui!</span>
+        </div>
+      </div>
+      <nav id="categorias" aria-label="Categorias de ferramentas"></nav>
+      <p class="lateral-rodape">Sem cadastro. Sem anúncios.<br>Sem rastreamento.</p>
+    </aside>
+
+    <main class="conteudo">
+      <header class="topo">
+        <div class="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="busca" type="search" placeholder="Buscar ferramenta… (ex.: pix, cep, senha)" autocomplete="off" aria-label="Buscar ferramenta">
+        </div>
+        <button id="abrir-temas" class="botao-temas" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><circle cx="12" cy="7.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Temas
+        </button>
+      </header>
+
+      <section id="inicio">
+        <div class="cabecalho-vivo">
+          <div class="cartao-vivo">
+            <div class="vivo-relogio">
+              <span class="vivo-hora" id="vivo-hora">--:--</span>
+              <span class="vivo-data" id="vivo-data"></span>
+            </div>
+            <div class="vivo-divisor" aria-hidden="true"></div>
+            <button class="vivo-clima" id="vivo-clima" type="button" title="Atualizar clima">
+              <span class="vivo-temp" id="vivo-temp">--°</span>
+              <span class="vivo-clima-texto">
+                <strong id="vivo-clima-desc">Clima</strong>
+                <span id="vivo-clima-local">toque para atualizar</span>
+              </span>
+            </button>
+          </div>
+          <div class="cartao-lua">
+            <svg class="lua-icone" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>
+              <path id="lua-sombra" d="" fill="currentColor" opacity=".9"/>
+            </svg>
+            <div class="lua-texto">
+              <span class="lua-rotulo">Lua de hoje</span>
+              <strong id="lua-nome">—</strong>
+              <span id="lua-detalhe"></span>
+            </div>
+            <div class="lua-percentual">
+              <strong id="lua-iluminacao">—</strong>
+              <span>iluminada</span>
+            </div>
+          </div>
+        </div>
+        <h1 id="titulo-secao">Todas as ferramentas</h1>
+        <p class="subtitulo">As marcadas como <strong>local</strong> rodam 100% no seu aparelho. As <strong>online</strong> dizem exatamente qual serviço consultam.</p>
+        <div id="grade" class="grade"></div>
+        <p id="sem-resultado" class="vazio" hidden>Nenhuma ferramenta encontrada com esse nome. Tente outra palavra.</p>
+      </section>
+
+      <section id="temas" hidden>
+        <button id="temas-voltar" class="botao-texto" type="button">← Todas as ferramentas</button>
+        <h1>Temas</h1>
+        <p class="subtitulo" id="temas-subtitulo"></p>
+        <div class="temas-controles">
+          <div class="temas-filtros" role="group" aria-label="Filtrar temas">
+            <button type="button" id="temas-todos" class="filtro ativo">Todos</button>
+            <button type="button" id="temas-favoritos" class="filtro">★ Favoritos</button>
+          </div>
+          <div class="busca temas-busca">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="temas-busca" type="search" placeholder="Buscar tema…" autocomplete="off" aria-label="Buscar tema">
+          </div>
+        </div>
+        <div id="temas-grade" class="temas-grade"></div>
+        <p id="temas-vazio" class="vazio" hidden>Nenhum tema encontrado.</p>
+      </section>
+
+      <section id="ferramenta" hidden>
+        <button id="voltar" class="botao-texto" type="button">← Todas as ferramentas</button>
+        <div class="ferramenta-cabecalho">
+          <h1 id="ferramenta-titulo"></h1>
+          <span id="ferramenta-selo" class="selo"></span>
+        </div>
+        <p id="ferramenta-descricao" class="subtitulo"></p>
+        <div id="ferramenta-corpo" class="painel"></div>
+      </section>
+
+      <footer class="rodape">
+        <p>CaniveteBR v0.3.1 — Tem tudo aqui! — feito do zero por Paulo Roberto Borges, licença MIT. Suas notas, listas e favoritos ficam só neste aparelho.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/logic.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/tools-extra.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
